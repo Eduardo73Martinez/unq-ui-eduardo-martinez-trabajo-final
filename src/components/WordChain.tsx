@@ -1,20 +1,44 @@
+import { useEffect, useRef } from "react";
+
 type WordChainProps = {
   words: string[];
 };
 
-export default function WordChain({ words }: WordChainProps) {
+function WordChain({ words }: WordChainProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+
+    if (!container) return;
+
+    container.scrollTo({
+      left: container.scrollWidth,
+      behavior: "smooth",
+    });
+  }, [words]);
+
   return (
-    <section aria-label="Cadena de palabras">
-      <h2>Palabras</h2>
+    <div
+      ref={containerRef}
+      className="word-chain"
+    >
       {words.length === 0 ? (
-        <p>Ingresá la primera palabra para comenzar.</p>
+        <p className="word-chain__empty"
+        >
+          Aún no hay palabras...
+        </p>
       ) : (
-        <ol>
-          {words.map((word, index) => (
-            <li key={`${word}-${index}`}>{word}</li>
-          ))}
-        </ol>
+        words.map((word) => (
+          <span 
+          className="word-chain__word"
+          >
+            {word}
+          </span>
+        ))
       )}
-    </section>
+    </div>
   );
 }
+
+export default WordChain;
