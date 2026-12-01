@@ -30,23 +30,25 @@ function App() {
     message: "",
     type: "info",
   });
-  const [gameOver, setGameOver] = useState(false);
   const [isValidating, setIsValidating] = useState(false);
+  const gameOver = secondsLeft <= 0 && !isValidating;
 
   const hasStarted = words.length > 0;
 
-  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>(
+    () => leaderboardService.get()
+  );
 
   const handleSaveScore = (name: string) => {
-  const updatedLeaderboard = [
-    ...leaderboard,
-    {
-      name,
-      score,
-    },
-  ]
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 10);
+    const updatedLeaderboard = [
+      ...leaderboard,
+      {
+        name,
+        score,
+      },
+    ]
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 10);
 
     setLeaderboard(updatedLeaderboard);
     leaderboardService.save(updatedLeaderboard);
@@ -55,23 +57,12 @@ function App() {
   };
 
   useEffect(() => {
-    setLeaderboard(leaderboardService.get());
-  }, []);
-
-  useEffect(() => {
     if (!hasStarted || gameOver) return;
 
-    if (secondsLeft <= 0) {
-      if (!isValidating) {
-        setGameOver(true);
-      }
-      return;
-    }
+    if (secondsLeft <= 0) return;
 
     const timeoutId = setTimeout(() => {
-    setSecondsLeft((previousSeconds) =>
-        Math.max(previousSeconds - 1, 0)
-      );
+      setSecondsLeft((previousSeconds) => Math.max(previousSeconds - 1, 0));
     }, 1000);
 
     return () => clearTimeout(timeoutId);
@@ -170,7 +161,6 @@ function App() {
       message: "",
       type: "info",
     });
-    setGameOver(false);
   };
 
   if (gameOver) {
@@ -186,9 +176,9 @@ function App() {
   }
 
   const requiredLetter =
-  words.length > 0
-    ? normalizeForComparison(words[words.length - 1]).slice(-1)
-    : "";
+    words.length > 0
+      ? normalizeForComparison(words[words.length - 1]).slice(-1)
+      : "";
 
   return (
     <main className="app-layout">
