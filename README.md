@@ -1,16 +1,50 @@
-# React + Vite
+# Palabras encadenadas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Juego web de palabras encadenadas creado con React, TypeScript y Vite. 
 
-Currently, two official plugins are available:
+## Requisitos basicos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js `20.19+` o `22.12+`.
+- npm.
+- Conexión a Internet para validar las palabras mediante la API configurada.
 
-## React Compiler
+Comprueba las versiones instaladas:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+node --version
+npm --version
+```
 
-## Expanding the ESLint configuration
+## Instalación y configuración
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Desde la carpeta raíz del proyecto, luego de clonarlo, instala las dependencias:
+
+```bash
+npm install
+```
+
+Crea tu archivo `.env` a mano o usando terminal :
+
+```powershell
+Copy-Item .env.example .env
+```
+
+En macOS o Linux, puedes usar:
+
+```bash
+cp .env.example .env
+```
+
+El `.env` debe estar en la raíz y contener la URL base de validación:
+
+```env
+VITE_WORD_API_URL=https://word-api-pied.vercel.app/api/validate
+```
+
+## Iniciar con 
+
+```bash
+npm run dev
+```
+
+
