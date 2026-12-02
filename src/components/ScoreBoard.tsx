@@ -2,11 +2,22 @@ type ScoreBoardProps = {
   score: number;
 };
 
-export default function ScoreBoard({ score }: ScoreBoardProps) {
+function ScoreBoard({ score }: ScoreBoardProps) {
   return (
-    <section aria-label="Puntaje actual">
-      <h2>Puntaje</h2>
-      <p>{score}</p>
+    <section className="score-board"
+      aria-label={`Puntaje actual: ${score}`}
+    >
+      <h2 className="score-board__title">
+        Puntaje
+      </h2>
+
+      <p className="score-board__value"
+        aria-live="polite"
+      >
+        {score}
+      </p>
     </section>
   );
 }
+
+export default ScoreBoard;
