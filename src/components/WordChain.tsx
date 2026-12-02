@@ -26,7 +26,7 @@ function WordChain({ words }: WordChainProps) {
       {words.length === 0 ? (
         <p className="word-chain__empty"
         >
-          Aún no hay palabras...
+          No se han ingresado palabras
         </p>
       ) : (
         words.map((word) => (

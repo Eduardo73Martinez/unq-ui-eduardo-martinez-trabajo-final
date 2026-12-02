@@ -1,49 +1,86 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type WordInputProps = {
-  onSubmit: (word: string) => void | Promise<void>;
-  disabled: boolean;
-  loading: boolean;
-  requiredLetter: string;
+  onSubmit: (word: string) => void;
+  disabled?: boolean;
+  loading?: boolean;
+  requiredLetter?: string;
 };
 
-export default function WordInput({
+function WordInput({
   onSubmit,
-  disabled,
-  loading,
-  requiredLetter,
+  disabled = false,
+  loading = false,
+  requiredLetter = "",
 }: WordInputProps) {
-  const [word, setWord] = useState("");
+  const [value, setValue] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setValue(requiredLetter);
+  }, [requiredLetter]);
+
   const isDisabled = disabled || loading;
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const normalizedWord = word.trim();
-    if (!normalizedWord || isDisabled) return;
+  const focusInput = () => {
+    const input = inputRef.current;
 
-    void onSubmit(normalizedWord);
-    setWord("");
+    if (!input) return;
+
+    input.focus();
+
+    const lastPosition = input.value.length;
+    input.setSelectionRange(lastPosition, lastPosition);
+  };
+
+  const submitWord = async () => {
+    const word = value.trim().toLowerCase();
+
+    if (!word) return;
+    setValue(requiredLetter);
+    await onSubmit(word);
+
+    window.setTimeout(() => {
+      focusInput();
+    }, 0);
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      {requiredLetter && (
-        <p>
-          La palabra debe empezar con <strong>{requiredLetter}</strong>
-        </p>
-      )}
-      <label htmlFor="word-input">Ingresá una palabra</label>
+    <form
+      className="word-input"
+      onSubmit={(event) => {
+        event.preventDefault();
+        submitWord();
+      }}
+      aria-busy={loading}
+    >
       <input
-        id="word-input"
-        value={word}
-        onChange={(event) => setWord(event.target.value)}
-        disabled={isDisabled}
+        ref={inputRef}
+        className="word-input__field"
+        type="text"
+        value={value}
+        maxLength={30}
         autoComplete="off"
-        required
+        onChange={(event) => setValue(event.target.value)}
+        disabled={isDisabled}
+        placeholder={
+          disabled
+            ? "La partida terminó"
+            : loading
+              ? "Validando palabra..."
+              : "Ingresá una palabra"
+        }
       />
-      <button type="submit" disabled={isDisabled || !word.trim()}>
+
+      <button
+        className="word-input__button"
+        type="submit"
+        disabled={isDisabled}
+      >
         {loading ? "Validando..." : "Enviar"}
       </button>
     </form>
   );
 }
+
+export default WordInput;
